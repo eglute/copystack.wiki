@@ -44,4 +44,4 @@ export PROJECT_DOMAIN_ID=default
 Update `from_auth` and `to_auth` files with information for environment A and environment B. Test that copystack is able to authenticate to both:
 `python copystack.py -r`
 
-If you get any errors, something is wrong with installation or auth. When everything is working, you should get a report similar to this:
+If you get any errors, something is wrong with installation or auth. When everything is working, you should get a report similar to this https://github.com/eglute/copystack/wiki/Sample-Copystack-Report[sample report].
