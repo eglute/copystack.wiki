@@ -1,0 +1,47 @@
+Checkout copystack:
+
+```
+git clone https://github.com/eglute/copystack.git
+cd copystack/
+```
+
+Install venv (if you do not have it yet) and create virtual environment:
+ 
+```
+sudo pip install virtualenv
+virtualenv copystack_venv
+```
+
+Activate venv:
+
+----
+source copystack_venv/bin/activate
+----
+
+
+Install requirements:
+
+----
+pip install -r requirements.txt
+----
+
+
+Once copystack is installed, setup auth files (`from_auth` and `to_auth`) for environments A and B. You will need ssl certificate for environments that use SSL for external keystone auth. In all-in-one OpenStack environments, you will haproxy cert which can be found in `/etc/ssl/certs/haproxy.cert`. Copy certificates to where copystack is installed, you will need to provide full path and name for each certificate.
+The auth files are named `from_auth` and `to_auth`. (`https://github.com/eglute/copystack/blob/master/from_auth` and `https://github.com/eglute/copystack/blob/master/to_auth`). The structure is the same for both, and looks similar to this:
+
+```
+export OS_USERNAME=admin
+export OS_PASSWORD=soverysecret!
+export OS_TENANT_NAME=admin
+export OS_AUTH_URL=https://172.16.56.128:5000/v3
+export OS_AUTH_IP=https://172.16.56.128
+export OS_CACERT=/Users/eglute/copystack/fromhaproxy.cert
+export USER_DOMAIN_ID=default
+export PROJECT_DOMAIN_ID=default
+```
+
+
+Update `from_auth` and `to_auth` files with information for environment A and environment B. Test that copystack is able to authenticate to both:
+`python copystack.py -r`
+
+If you get any errors, something is wrong with installation or auth. When everything is working, you should get a report similar to this:
