@@ -7,6 +7,8 @@ For some cases, you can skip some of the steps. Commands can be re-run, but that
 Some commands need to be run as OpenStack admins. Others, as appropriate users. 
 Note: copystack is meant for older OpenStack versions, and as such, you may need to re-run some commands as different users to get a full copy of your "from" environment.
 
+Some steps take a very long time. Let each step finish before starting the next.
+
 ```
 python copystack.py -h
 Usage: copystack.py [options]
