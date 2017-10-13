@@ -1,5 +1,8 @@
 Available Copystack commands are as shown bellow. Note that commands are for most cases sequential and must be executed in the order listed. For some cases, you can skip some of the steps. Commands can be re-run, but that also means that duplicate assets will be created on the "to" environment. Copystack does not destroy anything.
 
+Some commands need to be run as OpenStack admins. Others, as appropriate users. 
+Note: copystack is meant for older OpenStack versions, and as such, you may need to re-run some commands as different users to get a full copy of your "from" environment.
+
 ```
 python copystack.py -h
 Usage: copystack.py [options]
@@ -10,7 +13,7 @@ Options:
                         Tenant names must match before running the rest of
                         copystack
   -x, --createtenants   Run this command as Admin. Create tenants
-                        from->to.Tenant names must match before running the
+                        from->to. Tenant names must match before running the
                         rest of copystack
   -u, --users           Run this command as Admin. Create users from->to.
                         Users created without passwords
