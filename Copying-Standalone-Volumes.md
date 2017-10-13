@@ -85,3 +85,12 @@ Uploading image name: single_migration_volume_image_cc6ff51b-faaf-443f-8835-a985
 this might take a while...
 ./downloads/single_migration_volume_image_cc6ff51b-faaf-443f-8835-a985611db39a
 ```
+
+Final step, create volumes from images:
+```
+python copystack.py -Y id_volume_file 
+From: https://198.61.196.137  Username: admin  Tenant: admin
+To:   https://198.61.196.185  Username: admin  Tenant: admin
+Volume foo created
+Volume bar created
+```
