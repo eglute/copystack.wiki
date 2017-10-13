@@ -41,6 +41,7 @@ To:   https://198.61.196.185  Username: admin  Tenant: admin
 Creating image from volume, volume id: 145a6b48-2f3d-4d66-af70-d80125f0683e
 Creating image from volume, volume id: cc6ff51b-faaf-443f-8835-a985611db39a
 ```
+The command above will create images from volumes with names in the format of `<single_migration_volume_image_><UUID>`.
 If you re-run the report, in the "from" images you will see newly created images ready for copying:
 
 ```
@@ -59,3 +60,28 @@ Image UUID / Image Status / Image Name
 Wait for the new images to be in `active` status.
 
 Next, run this command:
+
+```
+python copystack.py -V ./downloads/ ./id_volume_file 
+From: https://198.61.196.137  Username: admin  Tenant: admin
+To:   https://198.61.196.185  Username: admin  Tenant: admin
+Downloading image name: single_migration_volume_image_145a6b48-2f3d-4d66-af70-d80125f0683e
+Downloading to ./downloads/single_migration_volume_image_145a6b48-2f3d-4d66-af70-d80125f0683e
+this might take a while...
+Downloading image name: single_migration_volume_image_cc6ff51b-faaf-443f-8835-a985611db39a
+Downloading to ./downloads/single_migration_volume_image_cc6ff51b-faaf-443f-8835-a985611db39a
+this might take a while...
+```
+
+Next, upload the images to the new environment:
+```
+python copystack.py -y ./downloads/ id_volume_file 
+From: https://198.61.196.137  Username: admin  Tenant: admin
+To:   https://198.61.196.185  Username: admin  Tenant: admin
+Uploading image name: single_migration_volume_image_145a6b48-2f3d-4d66-af70-d80125f0683e
+this might take a while...
+./downloads/single_migration_volume_image_145a6b48-2f3d-4d66-af70-d80125f0683e
+Uploading image name: single_migration_volume_image_cc6ff51b-faaf-443f-8835-a985611db39a
+this might take a while...
+./downloads/single_migration_volume_image_cc6ff51b-faaf-443f-8835-a985611db39a
+```
