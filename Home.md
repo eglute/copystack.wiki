@@ -3,10 +3,10 @@ Copystack is a utility that can print report of two OpenStack environments (envi
 
 It is highly recommended to run copystack in a VM with a large disk size if you are planning on migrating large VMs, images, or volumes.
 
-To install and setup copystack: [start here.](https://github.com/eglute/copystack/wiki/Installing-and-setting-up-copystack)
+* To install and setup copystack: [start here](https://github.com/eglute/copystack/wiki/Installing-and-setting-up-copystack).
 
-Sample copystack report: [sample report.](https://github.com/eglute/copystack/wiki/Sample-Copystack-Report)
+* Sample copystack report: [sample report](https://github.com/eglute/copystack/wiki/Sample-Copystack-Report).
 
-Copystack commands: [all copystack commands.](https://github.com/eglute/copystack/wiki/Copystack-Commands)
+* Copystack commands: [all copystack commands](https://github.com/eglute/copystack/wiki/Copystack-Commands).
 
-Copying standalone Cinder volumes: [copy volumes.](https://github.com/eglute/copystack/wiki/Copying-Standalone-Volumes)
+* Copying standalone Cinder volumes: [copy volumes](https://github.com/eglute/copystack/wiki/Copying-Standalone-Volumes).
